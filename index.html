@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TIZAER STUDIO — Heavyweight Streetwear & Custom Lab</title>
+  <link rel="icon" type="image/jpeg" href="assets/favicon.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;600;700&family=Orbitron:wght@600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="cyber-grid-bg welcome-locked">
+  <!-- PANTALLA DE BIENVENIDA A PANTALLA COMPLETA (AZUL #0032E7 + NEGRO + LOGO PNG) -->
+  <div class="entry-splash-screen" id="entrySplashScreen" role="dialog" aria-modal="true" aria-labelledby="entrySplashTitle">
+    <div class="entry-splash-inner">
+      <div class="entry-splash-topbar">
+        <span>TIZAER STUDIO // BQTO-VE</span>
+        <span id="entrySplashEta">ENTREGA (+7 DÍAS): --/--/----</span>
+        <span>SYS.04 // ACCESS</span>
+      </div>
+
+      <div class="entry-splash-main-grid">
+        <div class="entry-splash-left-col">
+          <div class="entry-splash-brand-mini">
+            <strong>Tizaer Studio</strong>
+            <span>est. 2026</span>
+          </div>
+
+          <div class="entry-splash-tag-mark" aria-hidden="true">
+            <span class="tag-box-icon">TZ</span>
+            <span class="tag-line-acc"></span>
+          </div>
+
+          <h2 class="entry-splash-manifesto" id="entrySplashTitle">
+            Cortes sin exceso.<br>
+            Solo calle real.
+          </h2>
+          <p class="entry-splash-subcopy">
+            Siluetas oversize, boxy fit, slim fit, hoodies, pullovers y monos baggys confeccionados por encargo en Barquisimeto con entregas en CC. Metrópolis, CC. Ciudad Crepuscular, CC. Cosmos, Oeste y MRW cobro en destino.
+          </p>
+        </div>
+
+        <div class="entry-splash-center-col">
+          <div class="entry-splash-logo-frame">
+            <img
+              src="assets/logo-tizaer.png"
+              alt="Logo Tizaer Studio"
+              class="entry-splash-logo-img"
+              id="entrySplashLogoImg"
+              onerror="this.style.display='none'; document.getElementById('entrySplashLogoFallback').style.display='flex';"
+            />
+            <div class="entry-splash-logo-fallback" id="entrySplashLogoFallback" style="display:none;">
+              <span>TIZAER</span>
+              <small>COLOCA TU LOGO PNG EN assets/logo-tizaer.png</small>
+            </div>
+          </div>
+          <span class="entry-splash-center-caption">TIZAER STUDIO // STUDIO EDITION</span>
+        </div>
+
+        <div class="entry-splash-right-col">
+          <div class="entry-splash-spec-card">
+            <span class="spec-card-tag">DROP 04 // MADE TO ORDER</span>
+            <div class="spec-card-preview-box">
+              <strong>TIZAER</strong>
+              <small>OVERSIZE • BOXY • HOODIES</small>
+            </div>
+            <span class="spec-card-year">2026</span>
+          </div>
+
+          <button type="button" class="entry-enter-pill-btn" id="enterTizaerStudioBtn">
+            <span>Entrar en Tizaer Studio</span>
+            <span class="enter-arrow">↗</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="entry-splash-footerbar">
+        <span>CONFECCIÓN BAJO PEDIDO (7 DÍAS)</span>
+        <span>@TIZA.ER // WHATSAPP DIRECTO</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP HEAVY-STREETWEAR NAVBAR -->
+  <header class="navbar cyber-panel">
+    <div class="nav-left">
+      <a href="#hero" class="brand-logo" aria-label="Tizaer Studio">
+        
+          <polygon points="16,2 30,9 30,23 16,30 2,23 2,9" fill="none" stroke="currentColor" stroke-width="2.2"/>
+          <path d="M9 11H23M16 11V22" stroke="#0032E7" stroke-width="2.6" stroke-linecap="square"/>
+        </svg>
+        <span>TIZAER<span class="dot">.</span></span>
+      </a>
+      <span class="nav-tag">SYS // BQTO-VE • DROP 04</span>
+    </div>
+    <nav class="nav-center" aria-label="Navegación principal">
+      <a href="#drop-carousel"><span class="nav-idx">01</span> CARRUSEL</a>
+      <a href="#catalog"><span class="nav-idx">02</span> PRENDAS</a>
+      <a href="#customizer"><span class="nav-idx">03</span> LAB</a>
+      <a href="#manifesto"><span class="nav-idx">04</span> MANIFIESTO</a>
+      <button type="button" class="nav-about-btn" id="openAboutModalBtn"><span class="nav-idx">05</span> ACERCA DE</button>
+    </nav>
+    <div class="nav-right">
+      <button type="button" class="btn-order-nav cyber-clip-sm" onclick="openQuickOrder('Consulta General')">PEDIR POR WHATSAPP</button>
+    </div>
+  </header>
+
+  <!-- STREETWEAR CAUTION TICKER -->
+  <div class="streetwear-ticker" aria-hidden="true">
+    <div class="streetwear-ticker-track">
+      <span>TIZAER STUDIO // HEAVYWEIGHT APPAREL</span>
+      <span class="ticker-sep">///</span>
+      <span>OVERSIZE • BOXY FIT • SLIM FIT • HOODIES • PULLOVERS • MONOS BAGGYS</span>
+      <span class="ticker-sep">///</span>
+      <span>CONFECCIÓN BAJO PEDIDO • BARQUISIMETO &amp; ENVÍOS MRW</span>
+      <span class="ticker-sep">///</span>
+      <span>TIZAER STUDIO // HEAVYWEIGHT APPAREL</span>
+      <span class="ticker-sep">///</span>
+      <span>OVERSIZE • BOXY FIT • SLIM FIT • HOODIES • PULLOVERS • MONOS BAGGYS</span>
+      <span class="ticker-sep">///</span>
+      <span>CONFECCIÓN BAJO PEDIDO • BARQUISIMETO &amp; ENVÍOS MRW</span>
+    </div>
+  </div>
+
+  <!-- HERO SECTION: POSTER / LOOKBOOK STREETWEAR -->
+  <section id="hero" class="hero">
+    <div class="hero-top-meta">
+      <span class="hud-chip"><i class="status-dot"></i> NODE // BARQUISIMETO.VE</span>
+      <span>HEAVYWEIGHT STREETWEAR // 2026</span>
+      <span>MADE TO ORDER // DIRECT WHATSAPP</span>
+    </div>
+
+    <div class="hero-asymmetric-stage">
+      <div class="hero-title-wrapper">
+        <div class="hero-poster-badges">
+          <span class="hero-eyebrow-code">TIZAER STUDIO // ARMADURA URBANA &amp; CORTES A MEDIDA</span>
+          <span class="hero-grade-stamp">GSM HEAVYWEIGHT // EST. 2026</span>
+        </div>
+        <h1 class="hero-mega-title" data-text="TIZAER">TIZAER</h1>
+        <div class="hero-sub-hud">
+          <span>[ OVERSIZE • BOXY FIT • SLIM FIT ]</span>
+          <span>[ HOODIES • PULLOVERS • MONOS BAGGYS ]</span>
+        </div>
+      </div>
+
+      <aside class="hero-telemetry-rail" aria-label="Especificaciones del sistema">
+        <div class="telemetry-spec-header">GARMENT SPEC // TAG 04</div>
+        <div class="telemetry-row">
+          <span class="t-label">MODO</span>
+          <strong class="t-val">BAJO PEDIDO</strong>
+        </div>
+        <div class="telemetry-row">
+          <span class="t-label">SILUETAS</span>
+          <strong class="t-val">06 CORTES</strong>
+        </div>
+        <div class="telemetry-row">
+          <span class="t-label">RETIRO</span>
+          <strong class="t-val">BQTO / MRW</strong>
+        </div>
+        <div class="telemetry-bar"><span class="telemetry-bar-fill"></span></div>
+      </aside>
+    </div>
+
+    <div class="hero-bottom-grid">
+      <div class="hero-card-meta cyber-card-flat">
+        <span class="badge-blue">SILUETAS // 06 CORTES</span>
+        <p>Oversize, Boxy Fit, Slim Fit, Hoodies, Pullovers y Monos Baggys confeccionados por encargo con gramaje pesado y estética cruda.</p>
+      </div>
+      <div class="hero-cta-center">
+        <a href="#customizer" class="btn-primary-blue cyber-clip-sm">PERSONALIZAR PRENDA</a>
+        <a href="#catalog" class="btn-outline cyber-clip-sm">EXPLORAR PRENDAS</a>
+      </div>
+      <div class="hero-card-meta align-right cyber-card-flat">
+        <span class="badge-blue">DESPACHO // DIRECTO</span>
+        <p>Cada pieza se corta y estampa bajo solicitud directa. Selecciona corte, talla, color y envía tu orden directo a WhatsApp.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: STATEMENT + 3D CURVED/PERSPECTIVE CAROUSEL -->
+  <section id="drop-carousel" class="carousel-section">
+    <div class="section-header-center">
+      <span class="micro-label">[ SYS.CAROUSEL // SILUETAS &amp; CORTES EXCLUSIVOS ]</span>
+      <h2 class="statement-title">
+        DISEÑAMOS ARMADURA<br>
+        PARA LA <span class="text-blue">CALLE</span> REAL.
+      </h2>
+    </div>
+
+    <div class="carousel-stage">
+      <button class="carousel-nav prev" id="prevSlide" aria-label="Anterior">&#8592;</button>
+      <div class="carousel-track" id="carouselTrack"></div>
+      <button class="carousel-nav next" id="nextSlide" aria-label="Siguiente">&#8594;</button>
+    </div>
+
+    <div class="carousel-footer-bar">
+      <div class="drop-title-box">
+        <span class="micro-label">DROP 01 // CARRUSEL:</span>
+        <h3>ELIGE TU SILUETA</h3>
+      </div>
+      <div class="carousel-dots" id="carouselDots"></div>
+      <div class="drop-action-box">
+        <a href="#catalog" class="btn-white-box cyber-clip-sm">VER CATÁLOGO COMPLETO</a>
+        <span class="micro-sub">TODAS LAS PRENDAS SE REALIZAN POR ENCARGO</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: CATÁLOGO DE PRENDAS -->
+  <section id="catalog" class="catalog-section">
+    <div class="catalog-header">
+      <div>
+        <span class="micro-label">CATÁLOGO // BAJO PEDIDO</span>
+        <h2 class="section-title">PRENDAS <span class="text-blue">DISPONIBLES</span></h2>
+      </div>
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-filter="all">TODOS</button>
+        <button class="filter-btn" data-filter="oversize">OVERSIZE</button>
+        <button class="filter-btn" data-filter="boxy">BOXY FIT</button>
+        <button class="filter-btn" data-filter="slim">SLIM FIT</button>
+        <button class="filter-btn" data-filter="hoodies">HOODIES</button>
+        <button class="filter-btn" data-filter="pullover">PULLOVER</button>
+        <button class="filter-btn" data-filter="monos">MONOS BAGGYS</button>
+      </div>
+    </div>
+
+    <div class="products-grid" id="productsGrid"></div>
+  </section>
+
+  <!-- SECTION 4: MODO DE PERSONALIZACIÓN INTERACTIVO -->
+  <section id="customizer" class="customizer-section cyber-lab-v2">
+    <div class="customizer-container">
+      <div class="cyber-lab-topbar">
+        <div class="customizer-header">
+          <span class="badge-blue">CUSTOM LAB // PASOS DE ENCARGO</span>
+          <h2 class="section-title">ENCARGA TU <span class="text-blue">PRENDA PERSONALIZADA</span></h2>
+          <p class="section-desc">Sigue los pasos activos de la consola: elige silueta y color de tela, y completa los pasos estáticos de estampado, ubicación, talla y nota de encargo para cotizar por WhatsApp.</p>
+        </div>
+        <div class="cyber-lab-status-cluster" aria-label="Estado del encargo personalizado">
+          <div class="cyber-status-node">
+            <span>PASO 01 // SILUETA</span>
+            <strong id="cyberLabHudSilueta">OVERSIZE</strong>
+          </div>
+          <div class="cyber-status-node">
+            <span>PASO 02 // COLOR</span>
+            <strong id="cyberLabHudColor">NEGRO</strong>
+          </div>
+          <div class="cyber-status-node">
+            <span>PASO 05 // TALLA</span>
+            <strong id="cyberLabHudTalla">M</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANTALLA DE VERIFICACIÓN DE IMÁGENES CARGADAS ANTES DE COTIZAR -->
+      <div class="loaded-images-screen cyber-corner-frame" id="loadedImagesScreen" hidden>
+        <div class="loaded-images-screen-head">
+          <div>
+            <span class="micro-label">VERIFICACIÓN PREVIA // IMÁGENES CARGADAS</span>
+            <h3 class="loaded-images-screen-title">TU DISEÑO ANTES DE COTIZAR (<span id="loadedImagesCountBadge">0</span>)</h3>
+          </div>
+          <button type="button" class="clear-file-btn" id="clearAllLoadedImagesBtn">QUITAR TODAS</button>
+        </div>
+        <div class="loaded-images-screen-grid" id="loadedImagesScreenGrid"></div>
+      </div>
+
+      <div class="customizer-grid cyber-lab-grid-v2">
+        <div class="preview-panel cyber-corner-frame cyber-lab-holo-stage">
+          <div class="preview-hud-top">
+            <span id="hudCode">SPEC // OVERSIZE</span>
+            <span class="hud-live">● VISTA PREVIA EN VIVO</span>
+          </div>
+
+          <div class="garment-stage cyber-lab-stage-grid" id="garmentStage">
+            <span class="holo-corner holo-tl" aria-hidden="true"></span>
+            <span class="holo-corner holo-tr" aria-hidden="true"></span>
+            <span class="holo-corner holo-bl" aria-hidden="true"></span>
+            <span class="holo-corner holo-br" aria-hidden="true"></span>
+            <div class="holo-scanline-beam" aria-hidden="true"></div>
+
+            <div class="garment-blueprint-canvas" id="garmentBlueprintCanvas" aria-label="Diseño técnico de prenda a escala">
+              <div class="garment-diagram-wrapper" id="garmentDiagramWrapper">
+                <svg id="garmentDiagramSvg" class="garment-diagram-svg" viewBox="0 0 360 360" role="img" aria-label="Patrón técnico de la prenda"></svg>
+
+                <div class="design-layer" id="designLayer">
+                  <div class="design-element" id="designElement">
+                    <img id="customUploadedImg" class="custom-uploaded-img" alt="Imagen personalizada" hidden />
+                    <div class="print-overlay" id="printOverlay">
+                      <span id="previewGraphicText">TIZAER</span>
+                      <small id="previewSubText">VISTA FRONTAL // EST. 2026</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="blueprint-scale-caption" id="blueprintScaleCaption">MEDIDAS OVERSIZE (M): Ancho: 55 CM • Largo: 68 CM • Manga: 28 CM</div>
+            </div>
+          </div>
+
+          <div class="preview-hud-bottom cyber-lab-spec-footer">
+            <div>
+              <span class="micro-label">CONFIGURACIÓN ACTUAL</span>
+              <p id="summarySpecText">Franela Oversize • Negro • Frontal • Talla M</p>
+            </div>
+            <div class="price-tag">
+              <span class="micro-label">COTIZACIÓN</span>
+              <strong id="customPrice">POR WHATSAPP</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls-panel cyber-corner-frame cyber-lab-console">
+          <!-- PASO 01 (ACTIVO): SILUETA -->
+          <div class="cyber-console-step step-active-mode" data-step-mode="active">
+            <label class="control-label">01. SILUETA / PRENDA <span class="step-mode-badge">ACTIVO</span></label>
+            <div class="pill-grid" id="customGarmentType">
+              <button type="button" class="pill-btn active" data-val="Franela Oversize" data-shape="oversize">Oversize Tee</button>
+              <button type="button" class="pill-btn" data-val="Franela Boxy Fit" data-shape="boxy">Boxy Fit</button>
+              <button type="button" class="pill-btn" data-val="Franela Slim Fit" data-shape="slim">Slim Fit</button>
+              <button type="button" class="pill-btn" data-val="Hoodie Heavyweight" data-shape="hoodies">Hoodie</button>
+              <button type="button" class="pill-btn" data-val="Pullover Crewneck" data-shape="pullover">Pullover</button>
+              <button type="button" class="pill-btn" data-val="Mono Baggy" data-shape="monos">Mono Baggy</button>
+            </div>
+          </div>
+
+          <!-- PASO 02 (ACTIVO): COLOR DE TELA -->
+          <div class="cyber-console-step step-active-mode" data-step-mode="active">
+            <label class="control-label">02. COLOR DE TELA <span class="step-mode-badge">ACTIVO</span></label>
+            <div class="color-swatches cyber-swatch-deck" id="customFabricColor">
+              <button type="button" class="swatch active" data-color="transparent" data-name="Negro" style="background:#0c0c0f;" title="Negro"></button>
+              <button type="button" class="swatch" data-color="rgba(244, 246, 251, 0.45)" data-name="Blanco" style="background:#F4F6FB;" title="Blanco"></button>
+              <button type="button" class="swatch" data-color="rgba(214, 195, 165, 0.45)" data-name="Beige" style="background:#D6C3A5;" title="Beige"></button>
+              <button type="button" class="swatch" data-color="rgba(0, 50, 231, 0.45)" data-name="Azul" style="background:#0032E7;" title="Azul"></button>
+              <button type="button" class="swatch" data-color="rgba(217, 38, 56, 0.45)" data-name="Rojo" style="background:#D92638;" title="Rojo"></button>
+              <button type="button" class="swatch" data-color="rgba(242, 139, 174, 0.45)" data-name="Rosado" style="background:#F28BAE;" title="Rosado"></button>
+            </div>
+            <span class="selected-hint" id="selectedColorName">Seleccionado: Negro</span>
+          </div>
+
+          <!-- PASO 03 (ACTIVO ESTÁTICO): ESTAMPADO, IMAGEN Y TEXTO -->
+          <div class="cyber-console-step step-active-static" data-step-mode="active-static">
+            <label class="control-label">03. ESTAMPADO, IMAGEN Y TEXTO <span class="step-mode-badge static">ACTIVO ESTÁTICO</span></label>
+            <div class="pill-grid four-col" id="customPrintZone">
+              <button type="button" class="pill-btn active" data-zone="Frontal" data-sub="VISTA FRONTAL // EST. 2026">Frontal</button>
+              <button type="button" class="pill-btn" data-zone="Trasero" data-sub="VISTA TRASERA // EST. 2026">Trasero</button>
+              <button type="button" class="pill-btn" data-zone="Manga izquierda" data-sub="MANGA IZQ // EST. 2026">Manga izquierda</button>
+              <button type="button" class="pill-btn" data-zone="Manga derecha" data-sub="MANGA DER // EST. 2026">Manga derecha</button>
+            </div>
+
+            <div class="upload-design-row">
+              <label for="customDesignFile" class="upload-file-btn">
+                <span>＋ SUBIR IMAGEN DESDE PC</span>
+              </label>
+              <input type="file" id="customDesignFile" accept="image/*" multiple hidden />
+              <button type="button" id="clearCustomDesignBtn" class="clear-file-btn" hidden>QUITAR IMAGEN</button>
+              <span class="upload-file-name" id="customDesignFileName">Sin imagen cargada</span>
+            </div>
+
+            <div class="design-adjust-box cyber-telemetry-sliders">
+              <div class="adjust-slider-item">
+                <div class="adjust-slider-head">
+                  <span>TAMAÑO DEL DISEÑO</span>
+                  <strong id="designScaleVal">100%</strong>
+                </div>
+                <input type="range" id="designScaleRange" class="range-input" min="35" max="175" value="100" />
+              </div>
+
+              <div class="adjust-slider-item">
+                <div class="adjust-slider-head">
+                  <span>UBICACIÓN HORIZONTAL (X)</span>
+                  <strong id="designPosXVal">0%</strong>
+                </div>
+                <input type="range" id="designPosXRange" class="range-input" min="-35" max="35" value="0" />
+              </div>
+
+              <div class="adjust-slider-item">
+                <div class="adjust-slider-head">
+                  <span>UBICACIÓN VERTICAL (Y)</span>
+                  <strong id="designPosYVal">0%</strong>
+                </div>
+                <input type="range" id="designPosYRange" class="range-input" min="-35" max="35" value="0" />
+              </div>
+            </div>
+
+            <input type="text" id="customTextInput" class="text-input" maxlength="18" placeholder="Escribe texto o frase para tu prenda (Ej: TIZAER 04)" value="TIZAER" />
+          </div>
+
+          <!-- PASOS 04 Y 05 (ACTIVOS ESTÁTICOS): UBICACIÓN Y TALLA -->
+          <div class="control-row-two cyber-console-step step-active-static" data-step-mode="active-static">
+            <div class="control-group">
+              <label class="control-label">04. UBICACIÓN DEL DISEÑO <span class="step-mode-badge static">ACTIVO ESTÁTICO</span></label>
+              <select id="customPlacement" class="select-input">
+                <option value="Pecho Central">Pecho Central</option>
+                <option value="Espalda Full Print">Espalda Full Print</option>
+                <option value="Pecho + Espalda">Pecho + Espalda</option>
+                <option value="Pierna / Lateral">Pierna / Lateral (Monos)</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label class="control-label">05. TALLA <span class="step-mode-badge static">ACTIVO ESTÁTICO</span></label>
+              <div class="size-selector" id="customSizeSelector">
+                <button type="button" class="size-btn" data-size="XS">XS</button>
+                <button type="button" class="size-btn" data-size="S">S</button>
+                <button type="button" class="size-btn active" data-size="M">M</button>
+                <button type="button" class="size-btn" data-size="L">L</button>
+                <button type="button" class="size-btn" data-size="XL">XL</button>
+                <button type="button" class="size-btn" data-size="XXL">XXL</button>
+              </div>
+              <div class="size-guide-inline" id="customSizeGuideInline"></div>
+            </div>
+          </div>
+
+          <!-- PASO 06 (ACTIVO ESTÁTICO): NOTA DE ENCARGO -->
+          <div class="cyber-console-step step-active-static" data-step-mode="active-static">
+            <label class="control-label" for="customNotes">06. NOTA DE ENCARGO <span class="step-mode-badge static">ACTIVO ESTÁTICO</span></label>
+            <input type="text" id="customNotes" class="text-input" value="Hola Tizaer Studio!. Quisiera realizar una cotizacion para este pedido" placeholder="Escribe tu nota de encargo o detalles adicionales..." />
+          </div>
+
+          <!-- BOTÓN DE COTIZACIÓN POR WHATSAPP -->
+          <button type="button" id="sendCustomWhatsApp" class="btn-whatsapp-full cyber-clip-sm cyber-lab-cta-btn">
+            <span>SOLICITAR COTIZACIÓN POR WHATSAPP</span>
+            <span class="arrow">↗</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: MANIFIESTO & MÉTRICAS -->
+  <section id="manifesto" class="manifesto-section">
+    <div class="manifesto-grid">
+      <div class="manifesto-text">
+        <span class="micro-label">RARE SUBSTANCE // IDENTIDAD</span>
+        <blockquote>
+          convertimos siluetas <strong>oversize</strong> y cortes <strong>boxy</strong> en piezas estructuradas que nunca repiten el molde genérico. cada prenda nace bajo pedido con tela de alto gramaje, diseñada para destacar en cada detalle.
+        </blockquote>
+      </div>
+      <div class="manifesto-stats">
+        <div class="stat-block">
+          <span class="stat-num">100<span class="text-blue">%</span></span>
+          <span class="stat-label">POR ENCARGO &amp; A MEDIDA</span>
+        </div>
+        <div class="stat-block">
+          <span class="stat-num">06</span>
+          <span class="stat-label">SILUETAS STREETWEAR</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h2>TIZAER<span class="text-blue">.</span></h2>
+        <p>STREETWEAR &amp; CUSTOM APPAREL STUDIO.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#hero">INICIO</a>
+        <a href="#drop-carousel">CARRUSEL</a>
+        <a href="#catalog">PRENDAS</a>
+        <a href="#customizer">PERSONALIZAR</a>
+        <button type="button" class="footer-about-link" id="footerAboutBtn">ACERCA DE</button>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 TIZAER STUDIO. TODOS LOS DERECHOS RESERVADOS.</span>
+      <span>PEDIDOS DIRECTOS VÍA WHATSAPP</span>
+    </div>
+  </footer>
+
+  <!-- VENTANA DE ENCARGO STREETWEAR PARA PRENDA DEL CATÁLOGO -->
+  <div class="modal-backdrop" id="orderModal">
+  <div class="modal-box cyber-modal-shell streetwear-window order-redesign-box" data-accent-color="#0032E7">
+    <button class="modal-close" id="closeModal" aria-label="Cerrar ventana de encargo">&times;</button>
+
+    <div class="order-hud-strip" id="orderHudStrip">
+      <span class="badge-blue">ORDEN DE ENCARGO // TIZAER</span>
+      <span class="order-hud-telemetry" id="orderHudTelemetry">SYS.READY // SYNC.ACTIVE</span>
+    </div>
+
+    <div class="order-hero-header">
+      <div class="order-title-cluster">
+        <h3 id="modalProductName">Nombre de Prenda</h3>
+        <p id="modalProductDesc" class="modal-desc">Descripción de la prenda.</p>
+      </div>
+      <div class="modal-price-row order-price-pill">
+        <span class="modal-price-kicker">TARIFA BASE</span>
+        <div class="modal-price" id="modalProductPrice">$25 USD</div>
+      </div>
+    </div>
+
+    <div class="order-step-card" id="modalProductPreviewBox">
+      <div class="order-step-head">
+        <label class="control-label" style="margin-bottom:0;">01 // COLOR Y FOTO DE REFERENCIA</label>
+        <div class="modal-preview-hud-actions">
+          <span id="modalPreviewSpecTag" class="order-mini-tag">STREETWEAR ARMOR</span>
+          <button type="button" class="size-guide-toggle-btn preview-zoom-inline-btn" id="togglePreviewZoomBtn">VER IMAGEN DENTRO</button>
+        </div>
+      </div>
+
+      <div class="color-label-row" style="margin-top:8px;">
+        <span class="order-helper-text">Elige color o desliza la galería de la prenda</span>
+        <span class="color-live-pill" id="modalColorLiveBadge">
+          <span class="color-live-dot" id="modalColorLiveDot" style="background:#0B0C10;"></span>
+          <span id="modalColorSelectedText">Negro</span>
+        </span>
+      </div>
+
+      <div class="dynamic-color-grid" id="modalColorSelector" role="radiogroup" aria-label="Color preferido">
+        <button type="button" class="color-option-card active" data-color="Negro" data-hex="#0B0C10" data-accent="#0032E7">
+          <span class="swatch-orb" style="--c1:#1b1d26; --c2:#050507; --ring:#0032E7;"></span>
+          <span class="swatch-meta"><strong>Negro</strong><small>POR DEFECTO</small></span>
+        </button>
+        <button type="button" class="color-option-card" data-color="Blanco" data-hex="#F4F6FB" data-accent="#ffffff">
+          <span class="swatch-orb" style="--c1:#ffffff; --c2:#d6dbe6; --ring:#ffffff;"></span>
+          <span class="swatch-meta"><strong>Blanco</strong><small>POR DEFECTO</small></span>
+        </button>
+        <button type="button" class="color-option-card" data-color="Beige" data-hex="#D6C3A5" data-accent="#e8d8be">
+          <span class="swatch-orb" style="--c1:#e6d5b8; --c2:#b8a07e; --ring:#e8d8be;"></span>
+          <span class="swatch-meta"><strong>Beige</strong><small>POR DEFECTO</small></span>
+        </button>
+        <button type="button" class="color-option-card" data-color="Azul" data-hex="#0032E7" data-accent="#5b8cff">
+          <span class="swatch-orb" style="--c1:#2b5cff; --c2:#002099; --ring:#5b8cff;"></span>
+          <span class="swatch-meta"><strong>Azul</strong><small>POR DEFECTO</small></span>
+        </button>
+        <button type="button" class="color-option-card" data-color="Rojo" data-hex="#D92638" data-accent="#ff5c6c">
+          <span class="swatch-orb" style="--c1:#f2384b; --c2:#9c1422; --ring:#ff5c6c;"></span>
+          <span class="swatch-meta"><strong>Rojo</strong><small>POR DEFECTO</small></span>
+        </button>
+        <button type="button" class="color-option-card" data-color="Rosado" data-hex="#F28BAE" data-accent="#ffb3ce">
+          <span class="swatch-orb" style="--c1:#ffa6c4; --c2:#c96387; --ring:#ffb3ce;"></span>
+          <span class="swatch-meta"><strong>Rosado</strong><small>POR DEFECTO</small></span>
+        </button>
+      </div>
+
+      <button type="button" class="other-tone-btn" id="modalOtherToneBtn">
+        <span class="rainbow-orb"></span>
+        <span class="other-tone-text">
+          <strong>Otro tono</strong>
+          <small>El color será consultado por mensaje al momento de encargar el pedido</small>
+        </span>
+      </button>
+      <div class="other-tone-notice" id="modalOtherToneNotice" hidden>
+        El color será consultado por mensaje de WhatsApp al momento de encargar el pedido.
+      </div>
+
+      <div class="modal-preview-stage" id="modalPreviewStage" style="margin-top:10px;">
+        <span class="reticle ret-tl" aria-hidden="true"></span>
+        <span class="reticle ret-tr" aria-hidden="true"></span>
+        <span class="reticle ret-bl" aria-hidden="true"></span>
+        <span class="reticle ret-br" aria-hidden="true"></span>
+        <button type="button" class="modal-preview-nav prev" id="modalPreviewPrevBtn" aria-label="Imagen anterior">&#8592;</button>
+        <div class="modal-preview-track" id="modalPreviewTrack" role="region" aria-label="Galería deslizable de imágenes"></div>
+        <button type="button" class="modal-preview-nav next" id="modalPreviewNextBtn" aria-label="Imagen siguiente">&#8594;</button>
+        <span class="modal-preview-counter" id="modalPreviewCounter">1 / 1</span>
+        <span class="modal-preview-badge" id="modalPreviewColorChip">
+          <span class="modal-preview-dot" id="modalPreviewDot" style="background:#0B0C10;"></span>
+          <span id="modalPreviewLabel">Negro</span>
+        </span>
+      </div>
+
+      <div class="modal-preview-controls" id="modalPreviewControls" hidden>
+        <div class="modal-preview-dots" id="modalPreviewDots"></div>
+      </div>
+
+      <div class="modal-loaded-photos-panel" id="modalLoadedPhotosPanel">
+        <div class="modal-loaded-photos-header">
+          <span id="modalLoadedPhotosCount">0 FOTOS CARGADAS</span>
+          <small>Toca cualquier foto para enfocarla</small>
+        </div>
+        <div class="modal-loaded-photos-grid" id="modalLoadedPhotosGrid"></div>
+      </div>
+    </div>
+
+    <div class="control-group streetwear-window-block order-step-card">
+      <label class="control-label">02 // TALLA Y MEDIDAS</label>
+      <div class="size-selector" id="modalSizeSelector">
+        <button type="button" class="size-btn" data-size="XS">XS</button>
+        <button type="button" class="size-btn" data-size="S">S</button>
+        <button type="button" class="size-btn active" data-size="M">M</button>
+        <button type="button" class="size-btn" data-size="L">L</button>
+        <button type="button" class="size-btn" data-size="XL">XL</button>
+        <button type="button" class="size-btn" data-size="XXL">XXL</button>
+      </div>
+      <div class="size-guide-box" id="modalSizeGuideBox" aria-live="polite">
+        <div class="size-guide-header">
+          <span class="size-guide-title" id="modalSizeGuideTitle">GUÍA DE TALLAS // OVERSIZE</span>
+          <span class="size-guide-active" id="modalSizeGuideActive">TALLA M</span>
+        </div>
+        <div class="size-guide-grid" id="modalSizeGuideGrid"></div>
+        <div class="size-guide-all-wrap">
+          <button type="button" class="size-guide-toggle-btn" id="toggleAllSizesBtn">VER TABLA COMPLETA DE TALLAS (XS - XXL)</button>
+          <div class="size-guide-table-wrap" id="modalAllSizesTableWrap" hidden></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="control-group streetwear-window-block order-step-card">
+      <label class="control-label">03 // MÉTODO DE ENTREGA</label>
+      <button type="button" class="delivery-trigger-btn" id="deliveryToggleBtn" aria-expanded="false" aria-controls="deliveryOptionsPanel">
+        <span class="delivery-trigger-left">
+          <span class="delivery-pin-icon">⌖</span>
+          <span>
+            <strong id="deliverySelectedTitle">SELECCIONAR ENTREGA</strong>
+            <small id="deliverySelectedSub">Elige punto de retiro en Barquisimeto o envío nacional MRW</small>
+          </span>
+        </span>
+        <span class="delivery-chevron" id="deliveryChevron">▾</span>
+      </button>
+
+      <div class="delivery-options-panel" id="deliveryOptionsPanel" hidden>
+        <button type="button" class="delivery-option-btn" data-delivery="CC. Metrópolis" data-type="mall">
+          <span class="deliv-num">01</span>
+          <span class="deliv-info"><strong>CC. Metrópolis</strong><small>Entrega personal acordada • Barquisimeto</small></span>
+        </button>
+        <button type="button" class="delivery-option-btn" data-delivery="CC. Ciudad Crepuscular" data-type="mall">
+          <span class="deliv-num">02</span>
+          <span class="deliv-info"><strong>CC. Ciudad Crepuscular</strong><small>Entrega personal acordada • Barquisimeto</small></span>
+        </button>
+        <button type="button" class="delivery-option-btn" data-delivery="CC. Cosmos" data-type="mall">
+          <span class="deliv-num">03</span>
+          <span class="deliv-info"><strong>CC. Cosmos</strong><small>Entrega personal acordada • Barquisimeto</small></span>
+        </button>
+        <button type="button" class="delivery-option-btn" data-delivery="MRW" data-type="mrw">
+          <span class="deliv-num">04</span>
+          <span class="deliv-info"><strong>MRW (Envío Nacional)</strong><small>Retiro en agencia • Cobro en Destino por defecto</small></span>
+        </button>
+        <button type="button" class="delivery-option-btn" data-delivery="Otros (Oeste)" data-type="other">
+          <span class="deliv-num">05</span>
+          <span class="deliv-info"><strong>Otros (Oeste)</strong><small>Indica el punto exacto donde podrás retirar</small></span>
+        </button>
+      </div>
+
+      <div class="delivery-subform" id="mrwFieldsBox" hidden>
+        <div class="subform-header">
+          <span>DATOS DE ENVÍO // AGENCIA MRW</span>
+          <span class="cod-badge">COBRO EN DESTINO</span>
+        </div>
+        <div class="subform-grid-two">
+          <input type="text" id="mrwNombre" class="text-input compact-input" placeholder="Nombre *" />
+          <input type="text" id="mrwApellido" class="text-input compact-input" placeholder="Apellido *" />
+        </div>
+        <div class="subform-grid-two">
+          <input type="text" id="mrwCedula" class="text-input compact-input" inputmode="numeric" placeholder="Cédula (Ej: V-28123456) *" />
+          <input type="tel" id="mrwTelefono" class="text-input compact-input" inputmode="tel" placeholder="Teléfono (Ej: 04121234567) *" />
+        </div>
+        <input type="email" id="mrwCorreo" class="text-input compact-input" placeholder="Correo electrónico *" />
+        <input type="text" id="mrwAgencia" class="text-input compact-input" placeholder="Dirección / Código de la agencia MRW para retirar *" />
+        <div class="cod-default-row">
+          <span>Modalidad de flete:</span>
+          <strong>✓ Cobro en Destino (Por defecto)</strong>
+        </div>
+      </div>
+
+      <div class="delivery-subform" id="otherWestFieldsBox" hidden>
+        <div class="subform-header"><span>RETIRO PERSONAL // ZONA OESTE</span></div>
+        <input type="text" id="otherWestLocation" class="text-input compact-input" placeholder="Escribe dónde podrás retirar (Ej: Av. Florencio Jiménez, C.C., estación...)" />
+      </div>
+
+      <p class="delivery-error-msg" id="deliveryErrorMsg" hidden></p>
+    </div>
+
+    <div class="control-group streetwear-window-block order-step-card">
+      <label class="control-label" for="modalCustomerFullName">04 // DATOS DEL CLIENTE Y CANTIDAD</label>
+      <div class="order-customer-qty-grid">
+        <div class="order-field-stack">
+          <label class="order-sublabel" for="modalCustomerFullName">NOMBRE Y APELLIDO *</label>
+          <input
+            type="text"
+            id="modalCustomerFullName"
+            class="text-input compact-input"
+            autocomplete="name"
+            placeholder="Ej: Carlos Pérez *"
+          />
+        </div>
+        <div class="order-field-stack">
+          <label class="order-sublabel" for="modalQuantityInput">CANTIDAD *</label>
+          <div class="qty-stepper-box" id="modalQuantityStepper">
+            <button type="button" class="qty-step-btn" id="modalQtyDecreaseBtn" aria-label="Disminuir cantidad">−</button>
+            <input
+              type="number"
+              id="modalQuantityInput"
+              class="qty-number-input"
+              min="1"
+              max="99"
+              step="1"
+              value="1"
+              inputmode="numeric"
+              aria-label="Cantidad de prendas"
+            />
+            <button type="button" class="qty-step-btn" id="modalQtyIncreaseBtn" aria-label="Aumentar cantidad">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="order-subtotal-strip" id="modalOrderSubtotalStrip">
+        <span>SUBTOTAL ESTIMADO:</span>
+        <strong id="modalOrderSubtotalVal">$25 USD (×1)</strong>
+      </div>
+    </div>
+
+    <div class="control-group streetwear-window-block order-step-card">
+      <label class="control-label" for="modalNotes">05 // NOTAS ADICIONALES (OPCIONAL)</label>
+      <input type="text" id="modalNotes" class="text-input compact-input" placeholder="Ej: Detalles de estampado, horario de entrega..." />
+    </div>
+
+    <button type="button" id="confirmModalWhatsApp" class="btn-whatsapp-full cyber-clip-sm">
+      <span>ENVIAR PEDIDO A WHATSAPP</span>
+      <span class="arrow">↗</span>
+    </button>
+  </div>
+</div>
+
+  <!-- VENTANA DE TABLA COMPLETA DE TALLAS (XS - XXL) -->
+  <div class="modal-backdrop fitting-modal-backdrop" id="sizesModal" aria-hidden="true">
+    <div class="modal-box sizes-modal-box cyber-modal-shell streetwear-window" role="dialog" aria-modal="true" aria-labelledby="sizesModalTitle">
+      <button class="modal-close" id="closeSizesModal" type="button" aria-label="Cerrar tabla de tallas">&times;</button>
+      <div class="order-hud-strip">
+        <span class="badge-blue">MEDIDAS COMPLETAS // XS A XXL</span>
+        <span class="order-hud-telemetry">SIZE CHART // CM</span>
+      </div>
+      <h3 id="sizesModalTitle">TALLAS COMPLETAS // OVERSIZE</h3>
+
+      <div class="size-selector" id="sizesModalSelector">
+        <button type="button" class="size-btn" data-size="XS">XS</button>
+        <button type="button" class="size-btn" data-size="S">S</button>
+        <button type="button" class="size-btn active" data-size="M">M</button>
+        <button type="button" class="size-btn" data-size="L">L</button>
+        <button type="button" class="size-btn" data-size="XL">XL</button>
+        <button type="button" class="size-btn" data-size="XXL">XXL</button>
+      </div>
+
+      <div class="size-guide-grid" id="sizesModalSelectedGrid"></div>
+      <div class="sizes-full-table-wrap" id="sizesModalFullTable"></div>
+
+      <button type="button" class="btn-whatsapp-full cyber-clip-sm" id="applySizesModalBtn">
+        <span>USAR TALLA SELECCIONADA</span>
+        <span class="arrow">✓</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- VENTANA DE INFORMACIÓN "ACERCA DE" TIZAER STUDIO -->
+  <div class="modal-backdrop welcome-modal-backdrop" id="aboutWelcomeModal" aria-hidden="true">
+    <div class="modal-box about-modal-box cyber-modal-shell streetwear-window" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
+      <button class="modal-close" id="closeAboutModal" type="button" aria-label="Cerrar ventana acerca de">&times;</button>
+
+      <div class="order-hud-strip">
+        <span class="badge-blue">SYS.INFO // ACERCA DE</span>
+        <span class="order-hud-telemetry" id="aboutEstimatedDateBadge">ESTIMADA (+7 DÍAS): --/--/----</span>
+      </div>
+
+      <div class="order-title-cluster">
+        <h3 id="aboutModalTitle">ACERCA DE TIZAER STUDIO</h3>
+        <p class="modal-desc">
+          <strong>¿Qué es Tizaer?</strong> Somos un estudio independiente de streetwear y confección urbana en Barquisimeto enfocado en siluetas <em>Oversize, Boxy Fit, Slim Fit, Hoodies, Pullovers y Monos Baggys</em> con carácter crudo y estructura definida.
+        </p>
+      </div>
+
+      <div class="about-info-blocks">
+        <div class="about-info-card">
+          <span class="about-card-tag">01 // ENFOQUE</span>
+          <h4>En qué nos enfocamos</h4>
+          <p>Creamos piezas de corte marcado, caída real y acabados pensados para el día a día y la calle, tanto en catálogo como en diseños personalizados.</p>
+        </div>
+
+        <div class="about-info-card">
+          <span class="about-card-tag">02 // CÓMO ENCARGAR</span>
+          <h4>Cómo encargar una prenda</h4>
+          <p>Elige una prenda en el catálogo o ármala en el <strong>Lab</strong> (corte, color, estampado, talla y notas), define tu método de entrega y envía tu orden directo a WhatsApp.</p>
+        </div>
+
+        <div class="about-info-card about-leadtime-card">
+          <span class="about-card-tag">03 // PRODUCCIÓN &amp; WHATSAPP</span>
+          <h4>Pedidos por WhatsApp con 1 semana de anticipación</h4>
+          <p>Todos los pedidos se coordinan por <strong>WhatsApp</strong> y se confeccionan con <strong>1 semana (7 días) de anticipación</strong>.</p>
+          <div class="about-eta-box">
+            <span>FECHA ESTIMADA DE ENTREGA (A +7 DÍAS):</span>
+            <strong id="aboutEstimatedDateText">Calculando fecha...</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-social-row">
+        <a
+          href="https://www.instagram.com/tiza.er/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="about-social-btn instagram-btn cyber-clip-sm"
+        >
+          <span>INSTAGRAM // @TIZA.ER</span>
+          <span class="arrow">↗</span>
+        </a>
+        <a
+          id="aboutWhatsAppDirectLink"
+          href="https://wa.me/584226007017"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="about-social-btn whatsapp-btn cyber-clip-sm"
+        >
+          <span>WHATSAPP DIRECTO</span>
+          <span class="arrow">↗</span>
+        </a>
+      </div>
+
+      <button type="button" class="btn-whatsapp-full cyber-clip-sm" id="enterStoreFromAboutBtn">
+        <span>VOLVER A LA TIENDA</span>
+        <span class="arrow">→</span>
+      </button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
